@@ -1,6 +1,25 @@
-Welcome to the spring-roo-dump wiki!
 
-Depois [deste commit para test de reengenharia de banco de dados](https://github.com/ppKrauss/spring-roo-dump/commit/337efa5ef784d8c22112237a6e9a5e5b153ad9c1), tivemos:
+## testes com reengenharia
+
+Primeiro criou SQL na base, 
+```sql
+CREATE SCHEMA test;
+CREATE TABLE test.t1 (
+  id serial NOT NULL PRIMARY KEY, 
+  a integer DEFAULT 99 NOT NULL CHECK(a>1)
+);
+CREATE TABLE test.t2 (
+  id serial NOT NULL PRIMARY KEY, 
+  id1 integer NOT NULL DEFAULT 1 REFERENCES test.t1(id),
+  id_pet bigint REFERENCES pet(id),
+  a integer NOT NULL, 
+  txt text NOT NULL DEFAULT 'hello', 
+  jpure JSON, 
+  jbin JSONb, 
+  t xml
+);
+```
+... Depois [deste commit para test de reengenharia de banco de dados](https://github.com/ppKrauss/spring-roo-dump/commit/337efa5ef784d8c22112237a6e9a5e5b153ad9c1), tivemos:
 
 * [T1.java](https://github.com/ppKrauss/spring-roo-dump/blob/master/roo1/clinic/src/main/java/com/springsource/petclinic/T1.java) referente à tabela test.t1
 
