@@ -75,3 +75,20 @@ Antes, o comando `database introspect --schema test` gerou
 </database>
 <!-- Created com.springsource.petclinic.T2 -->
 ```
+## Depois de main options
+
+`database reverse engineer --schema test --service  --includeNonPortableAttributes  --activeRecord`
+
+Ver [commit](https://github.com/ppKrauss/spring-roo-dump/commit/38b7fee1801455d676d04c95e4c299f7bbe0944d)
+
+Poduziu
+
+```
+Updated ROOT/src/main/resources/dbre.xml
+Updated ROOT/src/main/resources/META-INF/persistence.xml
+Updated SRC_MAIN_JAVA/com/springsource/petclinic/T1_Roo_Jpa_Entity.aj
+Updated SRC_MAIN_JAVA/com/springsource/petclinic/T1_Roo_DbManaged.aj
+Updated SRC_MAIN_JAVA/com/springsource/petclinic/T2_Roo_Jpa_Entity.aj
+Updated SRC_MAIN_JAVA/com/springsource/petclinic/T2_Roo_DbManaged.aj
+```
+
